@@ -85,9 +85,93 @@ plt.grid()
 _The plot above is incomplete and may be completed at a later date._
 
 ## Fourier and Periodicity Analysis
-
+Using an outsourced data file, sunspots.txt, and the !wget function, we can make a new plot of the number of sunspots per month. Below is the code for reading the data, saving the data, and plotting the data.
 ```python
+!wget http://www-personal.umich.edu/~mejn/cp/data/sunspots.txt
+!ls
 
+sunspots = np.loadtxt('sunspots.txt')
+month = sunspots[:,0]
+nspots = sunspots[:,1]
+
+plt.figure()
+plt.plot(month,nspots,'k-',markersize=3,label='Spots v Month')
+plt.title('Number of Sunspots vs Months')
+plt.xlabel('Months')
+plt.ylabel('Number of Sunspots')
+plt.legend()
 ```
 
+After creating our dataset and plot, now we can use the Fourier transformation using a similar method from the previous section.
+```python
+N = fft(nspots)
+
+n=len(nspots)
+
+power = np.abs(N[1:int(n/2)])/(n/2+1)
+
+TMAX = (t[1]-t[0])*(n-1)
+df = 1/TMAX 
+frequency=np.arange(int(n/2))*df
+
+period = 1/frequency
+
+plt.figure()
+plt.plot(power,period,'r-',markersize=3,label='Power v Period')
+plt.title()
+plt.xlabel()
+plt.ylabel()
+plt.legend()
+```
+
+## Creating a Square Wave using Cosine Functions
+In this section, we work to create a square wave. To do so we need to sum up multiple sine waves of varying frequencies and amplitudes.
+```python
+T = 1# Period is 1 sec
+a0 = 1 # no DC offset
+w0 = 2*np.pi/T
+
+for i in range(50):
+  sinfunc =
+
+  plt.figure()
+sumwave =
+
+plt.figure()
+plt.plot(t,sumwave,'',markersize=3,label='')
+plt.title()
+plt.legend()
+```
+_The data above is incomplete and may be completed at a later date._
+
 ## Analyzing the Sound of Musical Instruments
+In this section, we will download some sound files of a piano and a trumpet, we then plot them both and compare the data.
+```python
+!wget http://www-personal.umich.edu/~mejn/cp/data/piano.txt
+!wget http://www-personal.umich.edu/~mejn/cp/data/trumpet.txt
+piano = np.loadtxt('piano.txt')
+trum = np.loadtxt('trumpet.txt')
+
+plt.figure()
+plt.subplot(2,1,1)
+plt.plot(trum,piano,'b-',markersize=3,label='Sound Files')
+plt.xlabel('Trumpet Sound FIle')
+plt.ylabel('Piano Sound File')
+plt.title('Piano and Trumpet Sound File')
+plt.legend()
+```
+_The plot above is incorrect and may be subject to change._
+After plotting the data, we can then begin using the Fourier transformation function on it to determine its frequency.
+```python
+pia = fft(piano)
+tru = fft(trum)
+
+n=len(piano)
+power = abs(piano)
+TMAX = (len(piano))/44100 # max time in sec
+df = 1/TMAX
+freq=np.arange(int(n/2))*df
+
+plt.figure()
+plt.plot(power,freq,'g-',markersize=3,label='')
+```
