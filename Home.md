@@ -62,6 +62,7 @@ After importing:
 ```python
 from numpy.fft import fft
 ```
+
 We can begin using the Fourier transformation on the summed cosine wave from the previous section. Below is the data for using the FFT function and other equations to plot a graph of the power and frequency of the cosine wave.
 ```python
 Y = fft(F)
@@ -71,7 +72,7 @@ n=len(t)
 power = np.abs(Y[1:int(n/2)])/(n/2+1)# the power
 
 TMAX = (t[1]-t[0])*(n-1)
-df = 1/TMAX # this is the lowest frequency we can sample
+df = 1/TMAX 
 frequency=np.arange(int(n/2))*df
 
 plt.figure()
@@ -81,8 +82,12 @@ plt.ylabel()
 plt.title()
 plt.grid()
 ```
-_The plot above is incomplete_
+_The plot above is incomplete and may be completed at a later date._
 
 ## Fourier and Periodicity Analysis
+
+```python
+
+```
 
 ## Analyzing the Sound of Musical Instruments
